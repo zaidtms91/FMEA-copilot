@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The page may only talk to the Claude API, so FMEA data and the key cannot go anywhere else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+  <title>FMEA Copilot</title>
+  <meta name="description" content="A process FMEA workstation that checks your ratings against what really happens on the shop floor.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%232b3a42'/%3E%3Cpath d='M3 5h10M3 8h6M3 11h8' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <strong class="brand">FMEA Copilot</strong>
+    <nav id="views" role="tablist" aria-label="Views"></nav>
+    <div class="tools">
+      <button id="undo" title="Ctrl+Z">Undo</button>
+      <button id="import">Import FMEA</button>
+      <button id="export">Export Excel</button>
+      <button id="connect" class="connect"></button>
+    </div>
+  </header>
+  <section id="form-header" class="form-header" aria-label="FMEA header"></section>
+  <main id="layout">
+    <aside id="tree" class="tree" aria-label="Process structure"></aside>
+    <section id="view" class="view"></section>
+    <aside id="panel" class="panel" aria-label="Review"></aside>
+  </main>
+  <footer class="status">
+    <span id="summary"></span>
+    <span id="message" role="status" aria-live="polite"></span>
+    <button id="stop" hidden>Stop</button>
+  </footer>
+
+  <dialog id="dialog-key">
+    <form method="dialog">
+      <h2>Connect Claude</h2>
+      <p>The key stays in this tab's memory. It is never saved, and it is only sent to the Claude API. Usage is billed to its owner.</p>
+      <label>Anthropic API key <input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+      <label>Model <select id="model"></select></label>
+      <p>When you use Claude, the FMEA lines and incident notes it needs are sent to the API. Do not use confidential data without permission.</p>
+      <div class="buttons"><button value="cancel">Cancel</button><button value="ok" class="primary">Connect</button></div>
+    </form>
+  </dialog>
+  <dialog id="dialog-gaps">
+    <form method="dialog">
+      <h2>Find missing failure modes</h2>
+      <label>Process step <select id="gap-step"></select></label>
+      <label>What should Claude know? Machine, material, existing controls <textarea id="gap-context" rows="5"></textarea></label>
+      <div class="buttons"><button value="cancel">Cancel</button><button value="ok" class="primary">Find</button></div>
+    </form>
+  </dialog>
+  <input id="file" type="file" accept=".xlsx,.csv" hidden>
+
+  <script src="vendor/exceljs.min.js" defer></script>
+  <script src="js/rules.js" defer></script>
+  <script src="js/files.js" defer></script>
+  <script src="js/claude.js" defer></script>
+  <script src="js/sample.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
